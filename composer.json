@@ -1,0 +1,11 @@
+{
+    "name": "blacksheep-developers/hub",
+    "description": "The Black Sheep Hub API for PHP",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["real estate", "crm", "black sheep hub"],
+    "homepage": "https://theblacksheephub.com/developers/docs",
+    "require": { "php": ">=8.1", "ext-curl": "*", "ext-json": "*" },
+    "autoload": { "psr-4": { "BlackSheep\\Hub\\": "src/" } },
+    "scripts": { "test": "@php tests/run.php" }
+}

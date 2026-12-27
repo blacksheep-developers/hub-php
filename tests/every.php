@@ -1,0 +1,70 @@
+<?php
+
+// Made by sdks/generate.py from the API description. Change that, not this.
+
+declare(strict_types=1);
+
+function every(BlackSheep\Hub\BlackSheepHub $hub): void
+{
+    $hub->contacts->list(['limit' => 7, 'cursor' => '0', 'email' => 'Zoë & Co', 'phone' => 'Zoë & Co', 'q' => 'Zoë & Co', 'updated_since' => '2027-03-04T15:30:00-06:00', 'group_id' => 7]);
+    iterator_to_array($hub->contacts->all(['limit' => 7, 'email' => 'Zoë & Co', 'phone' => 'Zoë & Co', 'q' => 'Zoë & Co', 'updated_since' => '2027-03-04T15:30:00-06:00', 'group_id' => 7]), false);
+    $hub->contacts->create(['last_name' => 'Zoë & Co', 'email' => 'Zoë & Co', 'phone' => 'Zoë & Co', 'phone_secondary' => 'Zoë & Co', 'company' => 'Zoë & Co', 'job_title' => 'Zoë & Co', 'address' => 'Zoë & Co', 'city' => 'Zoë & Co', 'state' => 'Zoë & Co', 'zip' => 'Zoë & Co', 'country' => 'Zoë & Co', 'source' => 'Zoë & Co', 'notes' => 'Zoë & Co', 'type' => 'Zoë & Co', 'first_name' => 'Zoë & Co']);
+    $hub->contacts->get(7);
+    $hub->contacts->update(7, ['last_name' => 'Zoë & Co', 'email' => 'Zoë & Co', 'phone' => 'Zoë & Co', 'phone_secondary' => 'Zoë & Co', 'company' => 'Zoë & Co', 'job_title' => 'Zoë & Co', 'address' => 'Zoë & Co', 'city' => 'Zoë & Co', 'state' => 'Zoë & Co', 'zip' => 'Zoë & Co', 'country' => 'Zoë & Co', 'source' => 'Zoë & Co', 'notes' => 'Zoë & Co', 'type' => 'Zoë & Co', 'first_name' => 'Zoë & Co']);
+    $hub->contacts->delete(7);
+    $hub->groups->list();
+    $hub->groups->create(['name' => 'Zoë & Co', 'description' => 'Zoë & Co']);
+    $hub->groups->get(7);
+    $hub->groups->delete(7);
+    $hub->groups->addContacts(7, ['contact_ids' => [7]]);
+    $hub->groups->removeContact(7, 7);
+    $hub->notes->list(7);
+    $hub->notes->create(7, ['text' => 'Zoë & Co', 'pinned' => true]);
+    $hub->tasks->list(['limit' => 7, 'cursor' => '0', 'status' => 'pending', 'contact_id' => 7, 'due_before' => '2027-03-04']);
+    iterator_to_array($hub->tasks->all(['limit' => 7, 'status' => 'pending', 'contact_id' => 7, 'due_before' => '2027-03-04']), false);
+    $hub->tasks->create(['description' => 'Zoë & Co', 'due_date' => '2027-03-04', 'due_time' => 'Zoë & Co', 'priority' => 'low', 'title' => 'Zoë & Co', 'contact_id' => 7]);
+    $hub->tasks->get(7);
+    $hub->tasks->update(7, ['description' => 'Zoë & Co', 'due_date' => '2027-03-04', 'due_time' => 'Zoë & Co', 'priority' => 'low', 'title' => 'Zoë & Co', 'completed' => true]);
+    $hub->tasks->delete(7);
+    $hub->reminders->list(['limit' => 7, 'cursor' => '0', 'completed' => true]);
+    iterator_to_array($hub->reminders->all(['limit' => 7, 'completed' => true]), false);
+    $hub->reminders->create(['title' => 'Zoë & Co', 'remind_at' => '2027-03-04T15:30:00-06:00', 'description' => 'Zoë & Co', 'contact_id' => 7, 'repeats' => 'one_time', 'email' => true]);
+    $hub->reminders->get(7);
+    $hub->reminders->update(7, ['title' => 'Zoë & Co', 'remind_at' => '2027-03-04T15:30:00-06:00', 'description' => 'Zoë & Co', 'completed' => true]);
+    $hub->reminders->delete(7);
+    $hub->pipelines->list();
+    $hub->deals->list(['limit' => 7, 'cursor' => '0', 'pipeline_id' => 7, 'contact_id' => 7, 'archived' => true]);
+    iterator_to_array($hub->deals->all(['limit' => 7, 'pipeline_id' => 7, 'contact_id' => 7, 'archived' => true]), false);
+    $hub->deals->create(['description' => 'Zoë & Co', 'deal_type' => 'Zoë & Co', 'contact_id' => 7, 'pipeline_id' => 7, 'stage_id' => 7, 'expected_close_date' => '2027-03-04', 'property_address' => 'Zoë & Co', 'property_city' => 'Zoë & Co', 'property_state_id' => 7, 'property_zip' => 'Zoë & Co', 'arv_cents' => 7, 'asking_price_cents' => 7, 'repair_estimate_cents' => 7, 'offer_cash_cents' => 7, 'source' => 'Zoë & Co', 'probability' => 7, 'priority' => 'low', 'title' => 'Zoë & Co', 'value_cents' => 7]);
+    $hub->deals->get(7);
+    $hub->deals->update(7, ['description' => 'Zoë & Co', 'deal_type' => 'Zoë & Co', 'contact_id' => 7, 'pipeline_id' => 7, 'stage_id' => 7, 'expected_close_date' => '2027-03-04', 'property_address' => 'Zoë & Co', 'property_city' => 'Zoë & Co', 'property_state_id' => 7, 'property_zip' => 'Zoë & Co', 'arv_cents' => 7, 'asking_price_cents' => 7, 'repair_estimate_cents' => 7, 'offer_cash_cents' => 7, 'source' => 'Zoë & Co', 'probability' => 7, 'priority' => 'low', 'title' => 'Zoë & Co', 'value_cents' => 7]);
+    $hub->deals->delete(7);
+    $hub->appointments->list(['limit' => 7, 'cursor' => '0', 'contact_id' => 7, 'status' => 'set', 'starts_after' => '2027-03-04T15:30:00-06:00']);
+    iterator_to_array($hub->appointments->all(['limit' => 7, 'contact_id' => 7, 'status' => 'set', 'starts_after' => '2027-03-04T15:30:00-06:00']), false);
+    $hub->appointments->create(['contact_id' => 7, 'starts_at' => '2027-03-04T15:30:00-06:00', 'place' => 'Zoë & Co', 'note' => 'Zoë & Co', 'tell_contact' => true]);
+    $hub->appointments->get(7);
+    $hub->appointments->move(7, ['starts_at' => '2027-03-04T15:30:00-06:00']);
+    $hub->appointments->cancel(7);
+    $hub->campaigns->list();
+    $hub->campaigns->listContacts(7, ['limit' => 7, 'cursor' => '0']);
+    iterator_to_array($hub->campaigns->listContactsAll(7, ['limit' => 7]), false);
+    $hub->campaigns->addContact(7, ['contact_id' => 7]);
+    $hub->campaigns->stopContact(7, 7);
+    $hub->lists->list();
+    $hub->lists->listContacts(7, ['limit' => 7, 'cursor' => '0']);
+    iterator_to_array($hub->lists->listContactsAll(7, ['limit' => 7]), false);
+    $hub->lists->buy(7, ['max_leads' => 7]);
+    $hub->account->me();
+    $hub->account->profile();
+    $hub->transactions->list(['status' => 'open', 'limit' => 7, 'cursor' => '0']);
+    iterator_to_array($hub->transactions->all(['status' => 'open', 'limit' => 7]), false);
+    $hub->events->list();
+    $hub->classes->list();
+    $hub->webhooks->list();
+    $hub->webhooks->create(['url' => 'Zoë & Co', 'events' => ['Zoë & Co']]);
+    $hub->webhooks->delete(7);
+    $hub->webhooks->enable(7);
+    $hub->webhooks->test(7);
+    $hub->webhooks->deliveries(7, ['limit' => 7, 'cursor' => '0']);
+    iterator_to_array($hub->webhooks->deliveriesAll(7, ['limit' => 7]), false);
+}
