@@ -14,6 +14,7 @@ spl_autoload_register(static function (string $class): void {
     require __DIR__ . '/../src/' . str_replace(['BlackSheep\\Hub\\', '\\'], ['', '/'], $class) . '.php';
 });
 require __DIR__ . '/every.php';
+require __DIR__ . '/examples.php';
 
 $base = (string) getenv('HUB_TEST_URL');
 $client = static fn (string $key = 'bsk_test_full'): BlackSheepHub => new BlackSheepHub($key, baseUrl: $base);
@@ -41,6 +42,7 @@ every($client('bsk_test_empty'));
 
 $samples = require __DIR__ . '/samples.php';
 $samples['connect']();
+examples($hub);
 foreach (['read', 'write', 'errors', 'buy'] as $name) {
     $samples[$name]($hub);
 }
