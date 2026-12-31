@@ -13,6 +13,7 @@ use BlackSheep\Hub\Types;
 /**
  * @phpstan-import-type Contact from Types
  * @phpstan-import-type ContactCreate from Types
+ * @phpstan-import-type ContactMerge from Types
  * @phpstan-import-type ContactPage from Types
  * @phpstan-import-type ContactUpdate from Types
  */
@@ -89,5 +90,17 @@ final class Contacts
     public function delete(int $contactId): void
     {
         $this->http->send('DELETE', '/contacts/' . $contactId);
+    }
+
+    /**
+     * Merge a duplicate into a contact. Needs `contacts:write`.
+     *
+     * @param ContactMerge $body
+     * @return Contact
+     * @throws HubException
+     */
+    public function merge(int $contactId, array $body): array
+    {
+        return $this->http->send('POST', '/contacts/' . $contactId . '/merge', body: $body);
     }
 }

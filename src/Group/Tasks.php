@@ -14,6 +14,7 @@ use BlackSheep\Hub\Types;
  * @phpstan-import-type Task from Types
  * @phpstan-import-type TaskCreate from Types
  * @phpstan-import-type TaskPage from Types
+ * @phpstan-import-type TaskPeople from Types
  * @phpstan-import-type TaskUpdate from Types
  */
 final class Tasks
@@ -56,6 +57,17 @@ final class Tasks
     public function create(array $body, ?string $idempotencyKey = null): array
     {
         return $this->http->send('POST', '/tasks', body: $body, key: $idempotencyKey ?? Http::newKey());
+    }
+
+    /**
+     * List who a task can be given to. Needs `tasks:read`.
+     *
+     * @return TaskPeople
+     * @throws HubException
+     */
+    public function people(): array
+    {
+        return $this->http->send('GET', '/tasks/people');
     }
 
     /**

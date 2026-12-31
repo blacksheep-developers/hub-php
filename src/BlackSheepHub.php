@@ -12,6 +12,7 @@ final class BlackSheepHub
     public readonly Group\Account $account;
     public readonly Group\Contacts $contacts;
     public readonly Group\Groups $groups;
+    public readonly Group\Messages $messages;
     public readonly Group\Notes $notes;
     public readonly Group\Tasks $tasks;
     public readonly Group\Reminders $reminders;
@@ -21,6 +22,7 @@ final class BlackSheepHub
     public readonly Group\Campaigns $campaigns;
     public readonly Group\Lists $lists;
     public readonly Group\Homes $homes;
+    public readonly Group\Reports $reports;
     public readonly Group\Transactions $transactions;
     public readonly Group\Events $events;
     public readonly Group\Classes $classes;
@@ -36,6 +38,7 @@ final class BlackSheepHub
         $this->account = new Group\Account($http);
         $this->contacts = new Group\Contacts($http);
         $this->groups = new Group\Groups($http);
+        $this->messages = new Group\Messages($http);
         $this->notes = new Group\Notes($http);
         $this->tasks = new Group\Tasks($http);
         $this->reminders = new Group\Reminders($http);
@@ -45,6 +48,7 @@ final class BlackSheepHub
         $this->campaigns = new Group\Campaigns($http);
         $this->lists = new Group\Lists($http);
         $this->homes = new Group\Homes($http);
+        $this->reports = new Group\Reports($http);
         $this->transactions = new Group\Transactions($http);
         $this->events = new Group\Events($http);
         $this->classes = new Group\Classes($http);

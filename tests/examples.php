@@ -21,6 +21,8 @@ function examples(BlackSheep\Hub\BlackSheepHub $hub): void
     $contact = $hub->contacts->update(4021, ['last_name' => 'Garcia']);
     echo $contact['id'], ' ', $contact['first_name'], "\n";
     $hub->contacts->delete(4021);
+    $contact = $hub->contacts->merge(4021, ['duplicate_id' => 4022]);
+    echo $contact['id'], ' ', $contact['first_name'], "\n";
     foreach ($hub->groups->list()['data'] as $group) {
         echo $group['id'], ' ', $group['name'], "\n";
     }
@@ -41,6 +43,15 @@ function examples(BlackSheep\Hub\BlackSheepHub $hub): void
     $note = $hub->notes->create(4021, ['text' => 'Left a voicemail', 'pinned' => false]);
     echo $note['id'], ' ', $note['text'], "\n";
     // all reads every page. list reads one.
+    foreach ($hub->messages->all(4021) as $message) {
+        echo $message['id'], ' ', $message['text'], "\n";
+    }
+    $message = $hub->messages->send(4021, [
+        'channel' => 'text',
+        'text' => 'Is Thursday at 2 still good?',
+    ], 'order-1042');
+    echo $message['id'], ' ', $message['text'], "\n";
+    // all reads every page. list reads one.
     foreach ($hub->tasks->all() as $task) {
         echo $task['id'], ' ', $task['title'], "\n";
     }
@@ -50,6 +61,9 @@ function examples(BlackSheep\Hub\BlackSheepHub $hub): void
         'due_date' => '2027-03-04',
     ]);
     echo $task['id'], ' ', $task['title'], "\n";
+    foreach ($hub->tasks->people()['data'] as $person) {
+        echo $person['id'], ' ', $person['name'], "\n";
+    }
     $task = $hub->tasks->get(7);
     echo $task['id'], ' ', $task['title'], "\n";
     $task = $hub->tasks->update(7, ['description' => 'Ask about the roof']);
@@ -150,6 +164,17 @@ function examples(BlackSheep\Hub\BlackSheepHub $hub): void
     foreach ($hub->classes->list()['data'] as $ceClass) {
         echo $ceClass['id'], ' ', $ceClass['name'], "\n";
     }
+    $report = $hub->reports->kpis();
+    echo $report['from_month'], ' ', $report['to_month'], "\n";
+    foreach ($hub->reports->marketing()['data'] as $row) {
+        echo $row['name'], ' ', $row['profit_cents'], "\n";
+    }
+    // mailCampaignsAll reads every page. mailCampaigns reads one.
+    foreach ($hub->reports->mailCampaignsAll() as $mailCampaign) {
+        echo $mailCampaign['name'], ' ', $mailCampaign['responses'], "\n";
+    }
+    $mailCampaign = $hub->reports->mailCampaign(7);
+    echo $mailCampaign['name'], ' ', $mailCampaign['responses'], "\n";
     foreach ($hub->webhooks->list()['data'] as $webhook) {
         echo $webhook['id'], ' ', $webhook['status'], "\n";
     }
