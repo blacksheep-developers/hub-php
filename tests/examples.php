@@ -125,6 +125,17 @@ function examples(BlackSheep\Hub\BlackSheepHub $hub): void
     }
     $order = $hub->lists->buy(7, ['max_leads' => 10], 'order-1042');
     echo $order['bought'], ' ', $order['cost_cents'], "\n";
+    $analysis = $hub->homes->analyzeDeal([
+        'address' => '100 Sample St, Austin, TX 78701',
+        'price_cents' => 17000000,
+        'arv_cents' => 41000000,
+    ]);
+    echo $analysis['best_plan'], ' ', $analysis['condition'], "\n";
+    $record = $hub->homes->getPropertyRecord([
+        'address' => '100 Sample St, Austin, TX 78701',
+        'zip' => '78701',
+    ]);
+    echo $record['owner_name'], ' ', $record['year_built'], "\n";
     $me = $hub->account->me();
     echo $me['app'], ' ', $me['mode'], "\n";
     $profile = $hub->account->profile();

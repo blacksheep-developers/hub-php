@@ -20,6 +20,7 @@ final class BlackSheepHub
     public readonly Group\Appointments $appointments;
     public readonly Group\Campaigns $campaigns;
     public readonly Group\Lists $lists;
+    public readonly Group\Homes $homes;
     public readonly Group\Transactions $transactions;
     public readonly Group\Events $events;
     public readonly Group\Classes $classes;
@@ -43,6 +44,7 @@ final class BlackSheepHub
         $this->appointments = new Group\Appointments($http);
         $this->campaigns = new Group\Campaigns($http);
         $this->lists = new Group\Lists($http);
+        $this->homes = new Group\Homes($http);
         $this->transactions = new Group\Transactions($http);
         $this->events = new Group\Events($http);
         $this->classes = new Group\Classes($http);

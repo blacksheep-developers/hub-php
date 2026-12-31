@@ -7,7 +7,7 @@ namespace BlackSheep\Hub;
 /** Sends requests and retries them only when that is safe. */
 final class Http
 {
-    public const VERSION = '1.1.0';
+    public const VERSION = '1.2.0';
     public const BASE_URL = 'https://theblacksheephub.com/api/developer/v1';
 
     /** @var callable(float): void */
